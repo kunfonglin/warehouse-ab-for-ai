@@ -1,0 +1,24 @@
+{
+  "experiment_name": "ai_prompt_v1",
+  "start_date": "2026-06-21",
+  "salt": "ai_prompt_v1",
+  "split": { "control_pct": 50 },
+  "tables": {
+    "assignment": "analytics.ab_assignment_ai_prompt_v1",
+    "rollup": "analytics.ab_rollup_ai_prompt_v1",
+    "exposure": "analytics.feature_events",
+    "outcomes": "analytics.feature_events"
+  },
+  "columns": {
+    "user_id": "user_id",
+    "timestamp": "event_ts",
+    "outcomes_user_id": "user_id",
+    "event": "event"
+  },
+  "exposure_filter": "feature = 'ai_prompt'",
+  "primary_metric": { "name": "completion", "event": "task_completed" },
+  "guardrails": [
+    { "name": "safety_flag",  "event": "safety_flag",  "direction": "must_not_increase" },
+    { "name": "retention_7d", "event": "returned_7d",  "direction": "must_not_decrease" }
+  ]
+}
